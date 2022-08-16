@@ -280,7 +280,7 @@ Finalement cette requête complexe serait exprimée en JSON par
 }
 ```
 
-Il va falloir également pouvoir ajouter des critères qui ne sont pas des attributs a proprement parler. La date des création, de modification ou même l'id d'une entité ne sont pas des attributs mais il faudra pouvoir les comparer à des valeurs pour contruire des requêtes usuelles. Par exemple: `récupérer toutes les couleurs des oiseaux qui on été créé avant telle date;`
+Il va falloir également pouvoir ajouter des critères qui ne sont pas des attributs a proprement parler. La date de création, de modification ou même l'id d'une entité ne sont pas des attributs mais il faudra pouvoir les comparer à des valeurs pour contruire des requêtes usuelles. Par exemple: `récupérer toutes les couleurs des oiseaux qui on été créé avant telle date;`
 
 
 #### Requêtes avancées execution flow
