@@ -152,7 +152,8 @@ On va reprendre notre exemple avec le type "oiseau". Si on veut stocker objet de
 Pour créer, requêter de manière simple, modifier et supprimer des objets, nous allons créer une API REST.
 Nous suivons actuellement les recommendation de Roy Fielding, l'inventeur de REST sur le site [www.restapitutorial.com](https://www.restapitutorial.com).
 
-L'API REST va devoir renvoyer des informations complémentaires quand une requête renvoie plusieurs éléments. (ici ces informations sont nommées métadata.)
+### Metadata
+L'API REST et l'endpoint de query (voir suite) vont devoir renvoyer des informations complémentaires quand une requête renvoie plusieurs éléments. (ici ces informations sont nommées métadata.)
 
 *Par exemple:*
 
@@ -220,7 +221,7 @@ Nous allons définir un endpoint spécifique pour les requêtes avancées (`/que
 
 Par exemple:
 
-Imaginons que l'on veut modéliser des oiseaux (même type que que ci-dessus avec quelques attribut en plus) et des humains qui sont les possesseurs des oiseaux. 
+Imaginons que l'on veut modéliser des oiseaux (même type que que ci-dessus avec quelques attributs en plus) et des humains qui sont les possesseurs des oiseaux. 
 
 on a :
 
@@ -278,12 +279,14 @@ Finalement cette requête complexe serait exprimée en JSON par
     }
 }
 ```
+
+
 #### Requêtes avancées execution flow
 
 ```mermaid
 flowchart TB
     subgraph "error handling"
-    Z["return the as an http error and a json struct '{'error': ~error_msg~}'"]
+    Z["return the error as an http error and a json struct '{'error': ~error_msg~}'"]
     end
 
     id1((input json)) --> B
