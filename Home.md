@@ -152,6 +152,67 @@ On va reprendre notre exemple avec le type "oiseau". Si on veut stocker objet de
 Pour créer, requêter de manière simple, modifier et supprimer des objets, nous allons créer une API REST.
 Nous suivons actuellement les recommendation de Roy Fielding, l'inventeur de REST sur le site [www.restapitutorial.com](https://www.restapitutorial.com).
 
+L'API REST va devoir renvoyer des informations complémentaires quand une requête renvoie plusieurs éléments. (ici ces informations sont nommées métadata.)
+
+*Par exemple:*
+
+Requête
+```
+# GET ALL BIRDS
+GET {{URI}}/objects/bird/ HTTP/1.1
+content-type: application/json
+```
+Réponse
+```
+HTTP/1.1 200 OK
+Date: Tue, 16 Aug 2022 07:49:05 GMT
+Content-Type: text/plain; charset=utf-8
+Connection: close
+Transfer-Encoding: chunked
+
+[
+  "metadata": {
+    "number": 5
+    ...
+  },
+  "data": {
+    {
+      "id": 3,
+      "type": "bird",
+      "attrs": {
+        "color": "blue",
+        "specie": "mésange",
+        "height": 8,
+        "owner": 1
+      }
+    },
+    {
+      "id": 4,
+      "type": "bird",
+      "attrs": {
+        "color": "red",
+        "specie": "aigle",
+        "height": 10,
+        "weight": 5.2,
+        "owner": 1
+      }
+    },
+    {
+      "id": 5,
+      "type": "bird",
+      "attrs": {
+        "color": "orange",
+        "specie": "mésange",
+        "height": 6,
+        "weight": 10.2,
+        "owner": 1
+      }
+    },
+    ...
+  }
+]
+```
+
 
 ### Requêtes avancées 
 
@@ -252,5 +313,4 @@ flowchart TB
     O -- No --> P["Run post processing on ReturnRecordSet (sorting filter, unique filter)"]
     end
     P --> R[Parse record to json]
-
 ```
