@@ -322,9 +322,9 @@ flowchart TB
 
 La requête est exprimée en json, le schéma qu'elle doit suivre correspond à la structure "Query" implementée en golang. Cette structure imite celle d'une requête SQL, permettant ainsi l'évalutation d'un arbre de conditions. 
 
-La requête est parsée dans une structure nommée "Query" qui la représente. Cette structure est analysée pour extraire les conditions du premier niveau.
+La requête est parsée dans une structure nommée "Query" qui la représente. Cette structure est analysée pour extraire les conditions du premier niveau. Les conditions de premier niveau sont les conditions sur une seule table, celle qui porte sur plusieurs tables sont de second niveau.
 
-> Dans `SELECT bid.specie FROM human, bird WHERE bird.id == 1 and (bird.color != blue or human.name == bob);` la condition de premier niveau est `bird.id == 1` .
+> Dans `SELECT bid.specie FROM human, bird WHERE bird.id == 1 and bird.color == blue or ('human.id == bbird.owner);` la condition de premier niveau est `bird.id == 1 and bird.color == blue`, la partie après le *ou* est de second niveau car on doit requêter les tables `human` et `bird`.
 
 Si on ne peut pas en extraire, alors on récupère tout les objets des tables demandées (ici human et bird), sinon, on créé une query sql pour récupérer le moins possible d'objets afin de raccourcir au maximum le temps de traitement. Cette query est lancée et le résultat est parsé. 
 
