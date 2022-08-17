@@ -320,16 +320,16 @@ flowchart TB
     P --> R[Parse record to json]
 ```
 
-La requête est exprimée en json, le schéma quelle doit suivre correspond à la structure "Query" implementée en golang. Cette structure imite celle d'une requête SQL, permettant ainsi l'évalutation d'un arbre de conditions. 
+La requête est exprimée en json, le schéma qu'elle doit suivre correspond à la structure "Query" implementée en golang. Cette structure imite celle d'une requête SQL, permettant ainsi l'évalutation d'un arbre de conditions. 
 
-La requête est parsée dans la une structure nommée "Query" qui la représente. Cette structure est analysée pour extraire les conditions du premier niveau.
+La requête est parsée dans une structure nommée "Query" qui la représente. Cette structure est analysée pour extraire les conditions du premier niveau.
 
-> Dans `SELECT bid.specie FROM human, bird WHERE bird.id == 1 and (bird.color != blue or human.name == bob);` la condition de premier niveau est bird.id == 1 .
+> Dans `SELECT bid.specie FROM human, bird WHERE bird.id == 1 and (bird.color != blue or human.name == bob);` la condition de premier niveau est `bird.id == 1` .
 
 Si on ne peut pas en extraire, alors on récupère tout les objets des tables demandées (ici human et bird), sinon, on créé une query sql pour récupérer le moins possible d'objets afin de raccourcir au maximum le temps de traitement. Cette query est lancée et le résultat est parsé. 
 
-On créé ensuite un IterationManager avec les objets chargés en mémoire. L'IterationManager est un objet générique capable de sélectionner des objets dans plusieurs liste pour créer par la suite un produit cartésien local, évitant ainsi l'explosion de l'empreinte mémoire lors de ce produit sur l'entiereté des tables. 
+On créé ensuite un IterationManager avec les objets chargés en mémoire. L'IterationManager est un objet générique capable de sélectionner des objets dans plusieurs liste pour créer par la suite un produit cartésien local, évitant ainsi l'explosion de l'empreinte mémoire lors du calcul de ce produit sur l'entiereté des tables. 
 
 Avec les objets sélectionnés, on va ensuite construire le produit cartésien local, et évaluer l'arbre de condition. S'il est validé, on va ensuite garder les champs de retour dans le set des valeur de retour, si non, on passe à la prochaine sélection. 
 
-Quand il n'y a pas de nouvelle sélection à traiter, on applique les filtres comme l'unicité ou celui tri dans sur un champ particulier
+Quand il n'y a pas de nouvelle sélection à traiter, on applique les filtres comme l'unicité ou celui tri dans sur un champ particulier et on parse le set de retour ainsi obtenu en json et on le renvoie.
